@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nengminza Enterprises - Agriculture & Infrastructure Development</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a7659;
+            --secondary-color: #f4a935;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a7659 0%, #14563f 100%);
+            color: var(--white);
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: #e59a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 169, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Ventures Section */
+        .ventures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .venture-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .venture-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .venture-card-header {
+            background: linear-gradient(135deg, #1a7659 0%, #14563f 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .venture-card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .venture-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .venture-card-content {
+            padding: 2rem;
+        }
+
+        .venture-card-content h4 {
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .venture-highlights {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .venture-highlights li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .venture-highlights li:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-label {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Mission Vision */
+        .mission-vision {
+            background: var(--bg-light);
+        }
+
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .mission-box {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .mission-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .mission-box p {
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Core Values */
+        .core-values {
+            background: var(--white);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .value-item:hover {
+            border-color: var(--primary-color);
+            background: var(--white);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background: var(--bg-light);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .impact-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-light);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(26, 118, 89, 0.3);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 20px 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Utility */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header/Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🌱 Nengminza Enterprises</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#ventures">Ventures</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Building Prosperity Through Agriculture & Infrastructure</h1>
+            <p class="subtitle">Sustainable Development Solutions for Growing Communities</p>
+            <p>Nengminza Enterprises combines professional agricultural operations with strategic infrastructure development to create sustainable livelihoods and drive regional prosperity. From premium plantations to government-funded development projects, we transform rural potential into thriving economies.</p>
+            <div class="cta-buttons">
+                <a href="#ventures" class="btn btn-primary">Explore Our Ventures</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <p class="section-subtitle">Comprehensive solutions for agricultural development and rural infrastructure</p>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🌳</div>
+                    <h3>Sustainable Agriculture</h3>
+                    <p>Operating premium plantations with modern cultivation practices and traditional agricultural knowledge for quality produce.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Infrastructure Development</h3>
+                    <p>Managing government-funded development projects that strengthen communities and create employment opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Rural Supply Chain</h3>
+                    <p>Providing essential materials and supplies for MNREGA-funded projects across rural regions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Ventures Section -->
+    <section id="ventures" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Our Business Ventures</h2>
+            <p class="section-subtitle">Four integrated divisions driving regional development</p>
+
+            <div class="ventures-grid">
+
+                <!-- Venture 1: Rubber Plantation -->
+                <div class="venture-card">
+                    <div class="venture-card-header">
+                        <div class="venture-card-icon">🌳</div>
+                        <h3>Rubber Plantation</h3>
+                        <p>Premium Rubber Cultivation</p>
+                    </div>
+                    <div class="venture-card-content">
+                        <p>Strategic expansion into the emerging rubber sector, contributing to India's rubber self-sufficiency initiative while generating sustainable income.</p>
+                        
+                        <h4>📍 Key Details</h4>
+                        <ul class="venture-highlights">
+                            <li><span class="highlight-label">Location:</span> Era-Aning Village, South Garo Hills</li>
+                            <li><span class="highlight-label">Area:</span> 6.7 acres</li>
+                            <li><span class="highlight-label">Trees:</span> 2,700 mature rubber trees</li>
+                            <li><span class="highlight-label">Production:</span> 10 tons latex annually</li>
+                            <li><span class="highlight-label">Established:</span> 2007 (18+ years)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Venture 2: Betel Nut Plantation -->
+                <div class="venture-card">
+                    <div class="venture-card-header">
+                        <div class="venture-card-icon">🥥</div>
+                        <h3>Betel Nut Plantation</h3>
+                        <p>Commercial Arecanut Cultivation</p>
+                    </div>
+                    <div class="venture-card-content">
+                        <p>Commercial-scale arecanut cultivation preserving traditional knowledge while modernizing production practices. Supporting Meghalaya's position as a top-5 national producer.</p>
+                        
+                        <h4>📍 Key Details</h4>
+                        <ul class="venture-highlights">
+                            <li><span class="highlight-label">Location:</span> Era-Aning Village, South Garo Hills</li>
+                            <li><span class="highlight-label">Area:</span> 1 acre</li>
+                            <li><span class="highlight-label">Trees:</span> 2,000+ productive trees</li>
+                            <li><span class="highlight-label">Production:</span> 2 tons annually</li>
+                            <li><span class="highlight-label">Focus:</span> Quality produce & sustainable farming</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Venture 3: Government Construction -->
+                <div class="venture-card">
+                    <div class="venture-card-header">
+                        <div class="venture-card-icon">🏗️</div>
+                        <h3>Government Construction</h3>
+                        <p>Infrastructure Development</p>
+                    </div>
+                    <div class="venture-card-content">
+                        <p>Managing government-funded infrastructure projects with professional management, legal compliance, and construction excellence serving communities.</p>
+                        
+                        <h4>📍 Key Details</h4>
+                        <ul class="venture-highlights">
+                            <li><span class="highlight-label">Projects:</span> 2 integrated community halls</li>
+                            <li><span class="highlight-label">Location:</span> North Garo Hills</li>
+                            <li><span class="highlight-label">Investment:</span> ₹2 Crores</li>
+                            <li><span class="highlight-label">Focus:</span> Community infrastructure & employment</li>
+                            <li><span class="highlight-label">Scope:</span> Village development & social infrastructure</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Venture 4: MNREGA Supply -->
+                <div class="venture-card">
+                    <div class="venture-card-header">
+                        <div class="venture-card-icon">🚚</div>
+                        <h3>MNREGA Supply</h3>
+                        <p>Rural Supply Operations</p>
+                    </div>
+                    <div class="venture-card-content">
+                        <p>Critical supply chain partner providing essential materials for MNREGA-funded rural employment projects, enabling infrastructure development across 6,300+ villages.</p>
+                        
+                        <h4>📍 Key Details</h4>
+                        <ul class="venture-highlights">
+                            <li><span class="highlight-label">Coverage:</span> All 11 districts of region</li>
+                            <li><span class="highlight-label">Villages:</span> 6,300+ communities served</li>
+                            <li><span class="highlight-label">Materials:</span> Cement & steel reinforcement</li>
+                            <li><span class="highlight-label">Purpose:</span> Rural employment & infrastructure</li>
+                            <li><span class="highlight-label">Impact:</span> Employment generation & development</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+        <div class="container">
+            <h2 class="section-title">Our Commitment</h2>
+            <p class="section-subtitle">Vision, Mission, and Strategic Direction</p>
+            
+            <div class="mission-vision-grid">
+                <div class="mission-box">
+                    <h3>🎯 Our Vision</h3>
+                    <p>To become the premier agribusiness and infrastructure development enterprise, creating sustainable livelihoods through innovative agriculture, excellent government project execution, and seamless integration with national rural development schemes.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>📋 Our Mission</h3>
+                    <p>We are committed to operating sustainable, professionally-managed enterprises that generate quality produce and employment; executing government projects with excellence and integrity; providing reliable supply chain services; and building strong relationships with communities, government partners, and stakeholders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="core-values">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">Principles that guide everything we do</p>
+            
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">🎯</div>
+                    <h3>Integrity</h3>
+                    <p>Unwavering commitment to regulatory compliance, ethical business practices, and transparency in all operations.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>Continuous improvement in agricultural methods and operational efficiency through modern techniques and traditional knowledge.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🤝</div>
+                    <h3>Community</h3>
+                    <p>Creating meaningful employment and economic opportunities for the communities in which we operate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="section-title">Our Impact</h2>
+            <p class="section-subtitle">Making a difference across rural communities</p>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number">18+</div>
+                    <div class="impact-label">Years in Operation</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">6.7</div>
+                    <div class="impact-label">Acres of Rubber Plantation</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">10T</div>
+                    <div class="impact-label">Annual Latex Production</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">2T</div>
+                    <div class="impact-label">Annual Arecanut Production</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">₹2Cr</div>
+                    <div class="impact-label">Government Project Investment</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">6,300+</div>
+                    <div class="impact-label">Villages Served via MNREGA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">About Nengminza Enterprises</h2>
+            
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8;">
+                Nengminza Enterprises is a premier agricultural development and infrastructure management company dedicated to creating sustainable livelihoods and driving regional prosperity. We operate with the philosophy that business success and community benefit go hand in hand.
+            </p>
+
+            <div style="background: var(--white); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Who We Are</h3>
+                <p>Our operations span multiple decades, with our oldest agricultural venture established in 2007. This long operational history reflects our commitment to sustainability and long-term value creation. We are concentrated in South and North Garo Hills, with supply chain reach across all 11 districts.</p>
+            </div>
+
+            <div style="background: var(--white); padding: 2rem; border-radius: 8px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Our Approach</h3>
+                <p>We operate with deep commitment to environmental and social sustainability. Our practices include sustainable agricultural methods, creation of meaningful employment, fair labor practices, professional management for long-term viability, and partnership with government on development priorities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">We welcome partnership opportunities and business inquiries</p>
+
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>📍 Location</h3>
+                    <p>South Garo Hills<br>Meghalaya, India</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:info@nengminzaenterprises.in" style="color: var(--primary-color); text-decoration: none;">info@nengminzaenterprises.in</a></p>
+                </div>
+                <div class="contact-card">
+                    <h3>💼 Business Areas</h3>
+                    <p>Agriculture • Construction • Rural Development</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">-- Select Subject --</option>
+                        <option value="Partnership Inquiry">Partnership Inquiry</option>
+                        <option value="Project Information">Project Information</option>
+                        <option value="Supply Operations">Supply Operations</option>
+                        <option value="Agricultural Consultation">Agricultural Consultation</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#ventures">Our Ventures</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Details</h3>
+                    <ul>
+                        <li>Email: info@nengminzaenterprises.in</li>
+                        <li>Location: South Garo Hills, Meghalaya</li>
+                        <li>Service Coverage: All 11 Districts</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Business Areas</h3>
+                    <ul>
+                        <li>Rubber Plantation</li>
+                        <li>Betel Nut Cultivation</li>
+                        <li>Government Projects</li>
+                        <li>MNREGA Supplies</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nengminza Enterprises. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:info@nengminzaenterprises.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+            
+            window.location.href = mailtoLink;
+            
+            // Reset form
+            document.querySelector('.contact-form').reset();
+            alert('Thank you for your message! Your email client will open to send the message.');
+        }
+    </script>
+
+</body>
+</html>
